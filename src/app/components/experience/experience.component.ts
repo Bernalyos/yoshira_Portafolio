@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { TIMELINE } from '../../data/portfolio.data';
+import { SECONDARY_EDUCATION, TIMELINE } from '../../data/portfolio.data';
 import { PortfolioStateService } from '../../services/portfolio-state.service';
 
 @Component({
@@ -64,6 +64,13 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
                   </div>
                 </article>
               }
+
+              <div class="secondary-edu">
+                <span class="mono sec-period">{{ secondaryEdu.period }}</span>
+                <span class="sec-text">
+                  <strong>{{ secondaryEdu.title[state.lang()] }}</strong> — {{ secondaryEdu.organization }} ({{ secondaryEdu.location }})
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -73,7 +80,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
   styles: `
     .timeline-columns {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 1.75rem;
       align-items: start;
     }
@@ -128,6 +135,26 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       flex-wrap: wrap;
       gap: 0.4rem;
     }
+    .secondary-edu {
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .sec-period {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .sec-text strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
     @media (max-width: 900px) {
       .timeline-columns {
         grid-template-columns: 1fr;
@@ -137,6 +164,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
 })
 export class ExperienceComponent {
   readonly state = inject(PortfolioStateService);
+  readonly secondaryEdu = SECONDARY_EDUCATION;
   readonly workEntries = computed(() => TIMELINE.filter((t) => t.type === 'work'));
   readonly eduEntries = computed(() => TIMELINE.filter((t) => t.type === 'education'));
 }

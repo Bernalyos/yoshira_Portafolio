@@ -35,7 +35,7 @@ type ProjectFilter = 'all' | 'microservices' | 'fullstack' | 'practice';
           @for (project of filteredProjects(); track project.id) {
             <article class="card card-interactive project-card">
               <div class="project-meta">
-                <span class="tag tag-accent">{{ project.architectureBadge }}</span>
+                <span class="tag tag-accent">{{ project.architectureBadge[state.lang()] }}</span>
                 @if (project.period) {
                   <span class="mono period">{{ project.period }}</span>
                 }
