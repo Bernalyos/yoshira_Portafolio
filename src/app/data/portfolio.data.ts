@@ -191,7 +191,7 @@ export const UI_COPY: Record<
       kicker: '01 / PERFIL PROFESIONAL',
       title: 'Formación técnica en desarrollo de software, datos y redes.',
       paragraphs: [
-        'Soy Yoshira Skarleth Barros Bernal, Desarrolladora de Software Junior con enfoque Backend y Full Stack. Soy Tecnóloga en Gestión de Redes de Datos graduada del SENA y cuento además con certificación Cisco CCNA.',
+        'Soy Desarrolladora de Software Junior con enfoque Backend y Full Stack. Soy Tecnóloga en Gestión de Redes de Datos graduada del SENA y cuento además con certificación Cisco CCNA.',
         'He participado en el desarrollo de aplicaciones web usando Java, Spring Boot, Node.js, Express.js, Angular, JavaScript y SQL. Apliqué Arquitectura Hexagonal en proyectos como Vortex Incident para separar la lógica de negocio de la persistencia y los controladores, y sigo profundizando en diseño de software, buenas prácticas y aprendizaje de PHP y Laravel.',
         'Como Aprendiz IT en Cummins Norte de Colombia trabajé con consultas SQL en Databricks, informes en Power BI y Excel, soporte a scripts JavaScript en Oracle NetSuite, administración de redes, soporte a usuarios y mapas de calor Wi-Fi en Fedora/Linux dentro de equipos Scrum.',
       ],
@@ -330,7 +330,7 @@ export const UI_COPY: Record<
       kicker: '01 / PROFESSIONAL PROFILE',
       title: 'Technical foundation in software development, data, and networking.',
       paragraphs: [
-        'I am Yoshira Skarleth Barros Bernal, a Junior Software Developer focused on Backend and Full Stack development. I hold a Technology degree in Network Data Management from SENA and a Cisco CCNA certification.',
+        'I am a Junior Software Developer focused on Backend and Full Stack development. I hold a Technology degree in Network Data Management from SENA and a Cisco CCNA certification.',
         'I have participated in web application development using Java, Spring Boot, Node.js, Express.js, Angular, JavaScript, and SQL. I applied Hexagonal Architecture in projects such as Vortex Incident to separate business logic from persistence and controllers, and I continue deepening my knowledge of software design, good practices, and PHP / Laravel.',
         'As an IT Apprentice at Cummins Norte de Colombia, I worked with SQL queries in Databricks, Power BI and Excel reports, JavaScript script support in Oracle NetSuite, network administration, user support, and Wi-Fi heatmaps on Fedora/Linux inside Scrum teams.',
       ],
