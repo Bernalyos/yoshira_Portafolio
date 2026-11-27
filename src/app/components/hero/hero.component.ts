@@ -60,7 +60,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
               <div class="portrait-footer">
                 <div class="pf-identity">
                   <strong class="pf-name">{{ profile.fullName }}</strong>
-                  <span class="pf-role">Backend &amp; Full Stack Developer</span>
+                  <span class="pf-role">{{ state.copy().hero.cardRole }}</span>
                 </div>
                 <div class="pf-meta">
                   <span class="mono">{{ profile.location }}</span>

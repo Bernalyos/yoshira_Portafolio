@@ -53,22 +53,21 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
                       <strong>{{ layer.name[state.lang()] }}</strong>
                     </div>
                     <p class="layer-role">{{ layer.role[state.lang()] }}</p>
-                    <div class="layer-examples">
-                      @for (ex of layer.examples; track ex) {
-                        <span class="mono ex-chip">{{ ex }}</span>
-                      }
-                    </div>
                   </div>
                 }
               </div>
             </div>
 
-            <div class="code-pane">
-              <div class="code-header">
-                <span class="mono">{{ state.copy().architecture.snippetHeading }}</span>
-                <span class="mono code-title">{{ current.codeTitle }}</span>
+            <div class="practice-pane">
+              <div class="practice-header">
+                <span class="mono practice-kicker">{{ state.copy().architecture.practiceHeading }}</span>
+                <strong class="practice-title">{{ current.practiceTitle[state.lang()] }}</strong>
               </div>
-              <pre class="mono code-block"><code>{{ current.codeSnippet }}</code></pre>
+              <ul class="practice-list">
+                @for (point of current.practicePoints[state.lang()]; track $index) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
             </div>
           </div>
         </div>
@@ -124,7 +123,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
     }
     .arch-split {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 1.5rem;
       align-items: stretch;
     }
@@ -159,53 +158,45 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       font-size: 0.96rem;
     }
     .layer-role {
-      margin: 0.3rem 0 0.65rem;
+      margin: 0.3rem 0 0;
       color: var(--text-secondary);
       font-size: 0.88rem;
     }
-    .layer-examples {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .ex-chip {
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: var(--bg-card-solid);
+    .practice-pane {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .code-pane {
-      background: var(--bg-code);
-      color: #f3eff7;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 1.25rem;
+      border-radius: 12px;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
+      gap: 1rem;
     }
-    .code-header {
+    .practice-header {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.3rem;
       padding-bottom: 0.85rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.74rem;
-      color: #9e93ad;
+      border-bottom: 1px solid var(--border);
     }
-    .code-title {
-      color: #e2a4b5;
+    .practice-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
       font-weight: 600;
     }
-    .code-block {
+    .practice-title {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .practice-list {
       margin: 0;
-      font-size: 0.79rem;
-      line-height: 1.65;
-      color: #ebe6f2;
-      overflow-x: auto;
-      white-space: pre;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
     }
     @media (max-width: 900px) {
       .arch-board {

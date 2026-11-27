@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../data/portfolio.data';
 import { PortfolioStateService } from '../../services/portfolio-state.service';
 
-type ProjectFilter = 'all' | 'architecture' | 'microservices' | 'fullstack';
+type ProjectFilter = 'all' | 'microservices' | 'fullstack' | 'practice';
 
 @Component({
   selector: 'app-projects',
@@ -36,7 +36,9 @@ type ProjectFilter = 'all' | 'architecture' | 'microservices' | 'fullstack';
             <article class="card card-interactive project-card">
               <div class="project-meta">
                 <span class="tag tag-accent">{{ project.architectureBadge }}</span>
-                <span class="mono period">{{ project.period }}</span>
+                @if (project.period) {
+                  <span class="mono period">{{ project.period }}</span>
+                }
               </div>
 
               <h3 class="project-title">{{ project.title }}</h3>

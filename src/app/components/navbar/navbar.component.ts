@@ -12,7 +12,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
           <span class="brand-mark">{{ profile.initials }}</span>
           <span class="brand-text">
             <span class="brand-name">{{ profile.shortName }}</span>
-            <span class="brand-sub mono">Software Developer</span>
+            <span class="brand-sub mono">Junior Software Developer</span>
           </span>
         </a>
 
