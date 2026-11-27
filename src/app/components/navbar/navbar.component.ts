@@ -10,7 +10,10 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       <div class="container nav-inner">
         <a href="#top" class="brand" aria-label="Yoshira Barros Home">
           <span class="brand-mark">{{ profile.initials }}</span>
-          <span class="brand-name">{{ profile.shortName }}</span>
+          <span class="brand-text">
+            <span class="brand-name">{{ profile.shortName }}</span>
+            <span class="brand-sub mono">Software Developer</span>
+          </span>
         </a>
 
         <nav class="nav-links" [class.open]="menuOpen()" aria-label="Primary">
@@ -74,11 +77,11 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       top: 0;
       z-index: 50;
       background: var(--nav-bg);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      height: 72px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,66 +91,77 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
     }
     .brand-mark {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      background: var(--accent);
       color: #fff;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 20px -6px rgba(244, 63, 122, 0.5);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
     .brand-name {
-      font-size: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
     }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 500;
       color: var(--text-secondary);
     }
     .nav-links a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
     .nav-cta {
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--accent) !important;
+      padding: 0.44rem 0.95rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff !important;
       font-weight: 600;
+    }
+    .nav-cta:hover {
+      background: var(--accent-deep);
     }
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
     .pill-btn {
-      height: 36px;
-      padding: 0 0.8rem;
-      border-radius: 999px;
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .pill-btn:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
     }
     .icon-only {
-      width: 36px;
+      width: 34px;
       padding: 0;
     }
     .mobile-toggle {
@@ -159,14 +173,14 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       }
       .nav-links {
         position: fixed;
-        top: 72px;
+        top: 70px;
         left: 0;
         right: 0;
         flex-direction: column;
         align-items: flex-start;
         padding: 1.5rem;
         gap: 1rem;
-        background: var(--bg-elevated);
+        background: var(--bg-card);
         border-bottom: 1px solid var(--border);
         display: none;
       }

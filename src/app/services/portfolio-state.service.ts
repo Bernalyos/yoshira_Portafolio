@@ -4,7 +4,7 @@ import { Lang, PROFILE, UI_COPY } from '../data/portfolio.data';
 @Injectable({ providedIn: 'root' })
 export class PortfolioStateService {
   readonly lang = signal<Lang>('es');
-  readonly theme = signal<'dark' | 'light'>('dark');
+  readonly theme = signal<'dark' | 'light'>('light');
   readonly copiedEmail = signal(false);
 
   readonly copy = computed(() => UI_COPY[this.lang()]);

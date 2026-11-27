@@ -85,8 +85,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       font-weight: 600;
     }
     .traits-heading {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       margin: 0 0 1rem;
     }
     .traits-stack {
@@ -103,7 +102,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
     .trait-index {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 8px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -115,8 +114,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
     }
     .trait-title {
       margin: 0 0 0.25rem;
-      font-size: 1rem;
-      font-family: 'Syne', sans-serif;
+      font-size: 0.98rem;
     }
     .trait-detail {
       margin: 0;

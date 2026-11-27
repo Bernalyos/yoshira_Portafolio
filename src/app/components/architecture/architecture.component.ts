@@ -83,24 +83,23 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       margin-bottom: 1.4rem;
     }
     .arch-tab {
-      padding: 0.72rem 1.2rem;
-      border-radius: 999px;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: all 0.2s ease;
     }
     .arch-tab:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
       color: var(--text);
     }
     .arch-tab.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      border-color: transparent;
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 10px 24px -10px rgba(244, 63, 122, 0.55);
     }
     .arch-board {
       padding: 2rem;
@@ -143,7 +142,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
     }
     .layer-box {
       padding: 1rem 1.15rem;
-      border-radius: 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
     }
@@ -151,14 +150,13 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       border-left: 3px solid var(--accent);
     }
     .layer-box[data-tone='port'] {
-      border-left: 3px solid var(--gold);
+      border-left: 3px solid var(--text-muted);
     }
     .layer-box[data-tone='adapter'] {
-      border-left: 3px solid var(--emerald);
+      border-left: 3px solid var(--gold);
     }
     .layer-head strong {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
     .layer-role {
       margin: 0.3rem 0 0.65rem;
@@ -198,7 +196,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       color: #9e93ad;
     }
     .code-title {
-      color: #ff6b9d;
+      color: #e2a4b5;
       font-weight: 600;
     }
     .code-block {

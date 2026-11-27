@@ -96,8 +96,8 @@ type ProjectFilter = 'all' | 'architecture' | 'microservices' | 'fullstack';
       gap: 0.45rem;
     }
     .filter-btn {
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
+      padding: 0.52rem 0.95rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-secondary);
@@ -105,9 +105,9 @@ type ProjectFilter = 'all' | 'architecture' | 'microservices' | 'fullstack';
       font-weight: 600;
     }
     .filter-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--border-strong);
-      color: var(--accent);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
     .projects-grid {
       display: grid;
@@ -132,10 +132,9 @@ type ProjectFilter = 'all' | 'architecture' | 'microservices' | 'fullstack';
       color: var(--text-muted);
     }
     .project-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       margin: 0.15rem 0 0;
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .project-role {
       margin: 0;

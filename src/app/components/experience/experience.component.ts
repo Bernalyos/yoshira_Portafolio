@@ -105,8 +105,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       color: var(--text-muted);
     }
     .tl-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.14rem;
       margin: 0 0 0.2rem;
     }
     .tl-org {

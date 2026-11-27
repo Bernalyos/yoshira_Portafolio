@@ -130,29 +130,28 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       gap: 0.55rem;
     }
     .channel-pill {
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       font-size: 0.85rem;
       font-weight: 600;
     }
     .channel-pill:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
       color: var(--accent);
     }
     .contact-form {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
     }
     .form-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin: 0;
     }
     .field {

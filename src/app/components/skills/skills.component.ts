@@ -65,8 +65,7 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
       padding: 1.65rem;
     }
     .skill-group-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       margin: 0 0 0.4rem;
     }
     .skill-group-desc {
