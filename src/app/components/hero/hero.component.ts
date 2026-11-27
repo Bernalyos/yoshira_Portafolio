@@ -64,7 +64,6 @@ import { PortfolioStateService } from '../../services/portfolio-state.service';
                 </div>
                 <div class="pf-meta">
                   <span class="mono">{{ profile.location }}</span>
-                  <span class="tag tag-accent">Hexagonal · Clean Architecture</span>
                 </div>
               </div>
             </div>

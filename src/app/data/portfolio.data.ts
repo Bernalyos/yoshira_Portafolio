@@ -191,9 +191,9 @@ export const UI_COPY: Record<
       kicker: '01 / PERFIL PROFESIONAL',
       title: 'Precisión técnica, criterio arquitectónico y pasión por construir.',
       paragraphs: [
-        'Soy Yoshira Skarleth Barros Bernal, Desarrolladora de Software Junior con fuerte enfoque en Backend y base sólida en infraestructura como Tecnóloga en Gestión de Redes de Datos certificada en Cisco CCNA.',
-        'Disfruto diseñar sistemas que no solo funcionan hoy, sino que son fáciles de evolucionar mañana: aplico Arquitectura Hexagonal y Clean Architecture en ecosistemas como PHP/Laravel y Java/Spring Boot, cuidando el control de versiones con Git y GitHub y los despliegues reproducibles con Docker.',
-        'Mi experiencia como Aprendiz IT en Cummins Norte de Colombia me dio visión real de negocio: consultas SQL en Databricks, analítica en Power BI, scripts en Oracle NetSuite, soporte en Linux y trabajo ágil bajo Scrum.',
+        'Soy Yoshira Skarleth Barros Bernal, Desarrolladora de Software Junior con enfoque en Backend. Soy Tecnóloga en Gestión de Redes de Datos graduada del SENA y cuento además con certificación Cisco CCNA.',
+        'En desarrollo backend he implementado Arquitectura Hexagonal y Clean Architecture utilizando Java y Spring Boot, logrando separar la lógica de negocio de la infraestructura. También he ampliado mi stack aprendiendo PHP y Laravel, junto con Angular para frontend, Docker para contenerización y Git/GitHub para trabajo colaborativo.',
+        'Mi experiencia como Aprendiz IT en Cummins Norte de Colombia me dio base real en entorno empresarial: consultas SQL en Databricks, tableros en Power BI, soporte a scripts JavaScript en Oracle NetSuite, administración de redes en Linux y trabajo ágil bajo Scrum.',
       ],
       traitsTitle: 'Lo que aporto a tu equipo de ingeniería',
       traits: [
@@ -212,8 +212,8 @@ export const UI_COPY: Record<
       ],
       credentials: [
         { label: 'Ubicación', value: 'Barranquilla, CO (Remoto / Presencial)' },
-        { label: 'Certificación', value: 'Cisco CCNA · Gestión de Redes' },
-        { label: 'Metodología', value: 'Scrum · Git Flow · Colaborativo' },
+        { label: 'Título Tecnológico', value: 'Tecnóloga en Gestión de Redes · SENA' },
+        { label: 'Certificación', value: 'Cisco CCNA' },
       ],
     },
     architecture: {
@@ -233,7 +233,7 @@ export const UI_COPY: Record<
         { id: 'all', label: 'Todos' },
         { id: 'microservices', label: 'Microservicios' },
         { id: 'fullstack', label: 'Full Stack' },
-        { id: 'architecture', label: 'Hexagonal / Laravel' },
+        { id: 'architecture', label: 'Java · Hexagonal' },
       ],
       liveDemo: 'Ver Demo en Vivo',
     },
@@ -329,9 +329,9 @@ export const UI_COPY: Record<
       kicker: '01 / PROFESSIONAL PROFILE',
       title: 'Technical precision, architectural judgment, and drive to build.',
       paragraphs: [
-        'I am Yoshira Skarleth Barros Bernal, a Junior Software Developer focused on Backend engineering, backed by a strong infrastructure foundation as a Network Data Management Technologist certified in Cisco CCNA.',
-        'I design systems meant to last and evolve cleanly: applying Hexagonal Architecture and Clean Architecture across PHP/Laravel and Java/Spring Boot, paired with disciplined Git/GitHub workflows and reproducible Docker deployments.',
-        'My IT Apprenticeship at Cummins Norte de Colombia gave me hands-on enterprise exposure: Databricks SQL queries, Power BI reporting, Oracle NetSuite JavaScript scripts, Linux network heatmaps, and Scrum teamwork.',
+        'I am Yoshira Skarleth Barros Bernal, a Junior Software Developer focused on Backend engineering. I hold a Technology degree in Network Data Management from SENA and also hold a Cisco CCNA certification.',
+        'In backend development, I have implemented Hexagonal Architecture and Clean Architecture using Java and Spring Boot to decouple business logic from infrastructure. I have also expanded my backend toolkit with PHP and Laravel, alongside Angular for frontend, Docker for containers, and Git/GitHub workflows.',
+        'My IT Apprenticeship at Cummins Norte de Colombia gave me real enterprise exposure: Databricks SQL queries, Power BI dashboards, Oracle NetSuite JavaScript scripts, Linux network support, and Scrum teamwork.',
       ],
       traitsTitle: 'What I bring to your engineering team',
       traits: [
@@ -350,8 +350,8 @@ export const UI_COPY: Record<
       ],
       credentials: [
         { label: 'Location', value: 'Barranquilla, CO (Remote / On-site)' },
-        { label: 'Certification', value: 'Cisco CCNA · Network Management' },
-        { label: 'Methodology', value: 'Scrum · Git Flow · Collaborative' },
+        { label: 'Degree', value: 'Network Data Management Technologist · SENA' },
+        { label: 'Certification', value: 'Cisco CCNA' },
       ],
     },
     architecture: {
@@ -371,7 +371,7 @@ export const UI_COPY: Record<
         { id: 'all', label: 'All' },
         { id: 'microservices', label: 'Microservices' },
         { id: 'fullstack', label: 'Full Stack' },
-        { id: 'architecture', label: 'Hexagonal / Laravel' },
+        { id: 'architecture', label: 'Java · Hexagonal' },
       ],
       liveDemo: 'Live Demo',
     },
@@ -435,54 +435,53 @@ export const ARCHITECTURE_PATTERNS: ArchitecturePattern[] = [
       en: 'Hexagonal Architecture',
     },
     tagline: {
-      es: 'Puertos y Adaptadores · PHP / Laravel & Java Spring Boot',
-      en: 'Ports & Adapters · PHP / Laravel & Java Spring Boot',
+      es: 'Puertos y Adaptadores · Java & Spring Boot',
+      en: 'Ports & Adapters · Java & Spring Boot',
     },
     description: {
-      es: 'El núcleo del negocio no conoce si la base de datos es MySQL o PostgreSQL ni si la petición entra por REST o consola. Todo se comunica mediante contratos (Puertos) implementados por Adaptadores intercambiables.',
-      en: 'The business core has zero knowledge of whether persistence uses MySQL or PostgreSQL, or whether input comes from REST or CLI. Communication happens strictly through Port interfaces and swappable Adapters.',
+      es: 'Implementada con Java y Spring Boot: el núcleo del negocio no depende de la base de datos ni del controlador HTTP. Toda comunicación pasa por contratos (Puertos) implementados por Adaptadores intercambiables.',
+      en: 'Implemented with Java and Spring Boot: the business core does not depend on the database or HTTP layer. All communication flows through Port interfaces implemented by swappable Adapters.',
     },
-    stackUsed: ['PHP 8+', 'Laravel', 'Java Spring Boot', 'Repository Pattern', 'Git / GitHub'],
+    stackUsed: ['Java', 'Spring Boot', 'Ports & Adapters', 'JPA / Repository', 'Git / GitHub'],
     layers: [
       {
         name: { es: '1. Dominio Puro (Core)', en: '1. Pure Domain (Core)' },
         role: {
-          es: 'Entidades, Value Objects y reglas de negocio sin dependencias externas.',
-          en: 'Entities, Value Objects, and business rules with zero external dependencies.',
+          es: 'Entidades, reglas de negocio y puertos de entrada/salida sin anotaciones de framework.',
+          en: 'Entities, business rules, and input/output ports with zero framework annotations.',
         },
-        examples: ['Order.php', 'MoneyVO.php', 'OrderRepositoryPort.php'],
+        examples: ['Incident.java', 'IncidentRepositoryPort.java'],
         tone: 'core',
       },
       {
         name: { es: '2. Aplicación (Casos de Uso)', en: '2. Application (Use Cases)' },
         role: {
-          es: 'Orquesta flujos usando interfaces (Ports In/Out) mediante inyección de dependencias.',
-          en: 'Orchestrates workflows through Port interfaces via dependency injection.',
+          es: 'Orquesta flujos de negocio consumiendo únicamente interfaces (Ports) mediante inyección.',
+          en: 'Orchestrates business workflows consuming only Port interfaces via dependency injection.',
         },
-        examples: ['CreateOrderUseCase.php', 'CreateOrderCommand.php'],
+        examples: ['CreateIncidentUseCase.java', 'IncidentService.java'],
         tone: 'port',
       },
       {
         name: { es: '3. Infraestructura (Adaptadores)', en: '3. Infrastructure (Adapters)' },
         role: {
-          es: 'Controladores Laravel, Eloquent Models, migraciones y clientes HTTP externos.',
-          en: 'Laravel Controllers, Eloquent Models, migrations, and external HTTP clients.',
+          es: 'Controladores REST de Spring Boot, adaptadores JPA, entidades ORM y clientes externos.',
+          en: 'Spring Boot REST Controllers, JPA repository adapters, ORM entities, and external clients.',
         },
-        examples: ['Http/OrderController.php', 'EloquentOrderRepository.php'],
+        examples: ['IncidentRestController.java', 'JpaIncidentAdapter.java'],
         tone: 'adapter',
       },
     ],
-    codeTitle: 'src/BoundedContext/Order/ (Laravel + Hexagonal)',
-    codeSnippet: `├── Domain/
-│   ├── Entities/Order.php
-│   ├── ValueObjects/OrderStatus.php
-│   └── Ports/OrderRepositoryInterface.php
-├── Application/
-│   └── UseCases/CreateOrderUseCase.php
-└── Infrastructure/
-    ├── Http/Controllers/CreateOrderController.php
-    ├── Persistence/EloquentOrderRepository.php
-    └── Providers/OrderServiceProvider.php`,
+    codeTitle: 'src/main/java/com/app/ (Java + Spring Boot Hexagonal)',
+    codeSnippet: `├── domain/
+│   ├── model/Incident.java
+│   └── port/in/CreateIncidentUseCase.java
+│   └── port/out/IncidentRepositoryPort.java
+├── application/
+│   └── service/CreateIncidentService.java
+└── infrastructure/
+    ├── adapter/in/web/IncidentController.java
+    └── adapter/out/persistence/JpaIncidentAdapter.java`,
   },
   {
     id: 'clean',
@@ -498,7 +497,7 @@ export const ARCHITECTURE_PATTERNS: ArchitecturePattern[] = [
       es: 'Las dependencias apuntan siempre hacia adentro: los frameworks, ORM y vistas dependen de las políticas de alto nivel, nunca al revés. Ideal para mantener proyectos escalables a largo plazo.',
       en: 'Dependencies always point inward: frameworks, ORMs, and UI layers depend on high-level business policies, never the reverse. Built for long-term maintainability.',
     },
-    stackUsed: ['SOLID', 'DTOs & Mappers', 'Laravel', 'Spring Boot', 'Unit Testing'],
+    stackUsed: ['Java', 'Spring Boot', 'SOLID', 'DTOs & Mappers', 'PostgreSQL'],
     layers: [
       {
         name: { es: 'Entidades & Reglas Empresariales', en: 'Entities & Enterprise Rules' },
@@ -535,7 +534,7 @@ export const ARCHITECTURE_PATTERNS: ArchitecturePattern[] = [
 [ Interface Adapter / Controller ]
           │
           ▼  (Input Port)
-[ Application Use Case ] ──▶ [ Output Port ] ◀── [ SQL / Eloquent / JPA ]
+[ Application Use Case ] ──▶ [ Output Port ] ◀── [ JPA / SQL Adapter ]
           │
           ▼
 [ Domain Entities & Invariants ]`,
@@ -661,33 +660,33 @@ export const PROJECTS: ProjectItem[] = [
     repoLabel: { es: 'Código en GitHub', en: 'GitHub Profile' },
   },
   {
-    id: 'laravel-hexagonal',
-    title: 'Backend Core · Laravel & Arquitectura Hexagonal',
+    id: 'java-hexagonal',
+    title: 'Arquitectura Hexagonal & Clean · Java Spring Boot',
     period: '2025 – 2026',
     category: 'architecture',
     architectureBadge: 'Hexagonal · Clean Architecture',
     featured: true,
     role: {
-      es: 'Backend Architecture Practice & Implementations',
-      en: 'Backend Architecture Practice & Implementations',
+      es: 'Backend Developer · Java & Spring Boot',
+      en: 'Backend Developer · Java & Spring Boot',
     },
     summary: {
-      es: 'Implementación de arquitecturas limpias y hexagonales con PHP y Laravel: separación estricta de Dominio, Casos de Uso e Infraestructura mediante Puertos y Adaptadores, control de versiones profesional en Git y GitHub.',
-      en: 'Implementation of Clean and Hexagonal architectures in PHP and Laravel: strict separation of Domain, Use Cases, and Infrastructure via Ports & Adapters, backed by structured Git/GitHub workflows.',
+      es: 'Implementación de Arquitectura Hexagonal y Clean Architecture con Java y Spring Boot: separación estricta entre Dominio, Casos de Uso e Infraestructura mediante Puertos y Adaptadores, con control de versiones en Git y GitHub.',
+      en: 'Implementation of Hexagonal and Clean Architecture using Java and Spring Boot: strict separation of Domain, Use Cases, and Infrastructure through Ports & Adapters, versioned with Git and GitHub.',
     },
     highlights: {
       es: [
-        'Aislamiento de lógica de negocio respecto a Eloquent ORM, controladores HTTP y librerías externas.',
-        'Inyección de dependencias vía Service Providers de Laravel para intercambiar repositorios sin tocar el dominio.',
-        'Flujo de ramas, Pull Requests y documentación clara en Git y GitHub.',
+        'Aislamiento de reglas de negocio frente a controladores REST, JPA y dependencias de infraestructura.',
+        'Uso de interfaces (Puertos de entrada y salida) e inyección de dependencias para mantener código testeable.',
+        'Control de versiones y trabajo colaborativo con ramas y Pull Requests en Git y GitHub.',
       ],
       en: [
-        'Decoupled business rules from Eloquent ORM, HTTP controllers, and third-party packages.',
-        'Bound Port interfaces in Laravel Service Providers to swap adapters without touching domain code.',
-        'Structured branching, Pull Requests, and clean technical documentation on Git & GitHub.',
+        'Isolated business rules from REST controllers, JPA persistence, and infrastructure details.',
+        'Applied input/output Port interfaces and dependency injection for testable backend modules.',
+        'Structured branching and Pull Request workflows using Git and GitHub.',
       ],
     },
-    stack: ['PHP', 'Laravel', 'Arquitectura Hexagonal', 'Clean Architecture', 'SOLID', 'SQL', 'Git', 'GitHub'],
+    stack: ['Java', 'Spring Boot', 'Arquitectura Hexagonal', 'Clean Architecture', 'SOLID', 'SQL', 'Git', 'GitHub'],
     repoUrl: 'https://github.com/Bernalyos',
     repoLabel: { es: 'Ver repositorios en GitHub', en: 'Explore GitHub Repos' },
   },
@@ -741,24 +740,44 @@ export const TIMELINE: TimelineEntry[] = [
     tags: ['Java Spring Boot', 'Angular', 'Node.js', 'Docker', 'PostgreSQL'],
   },
   {
-    id: 'ccna-sena',
+    id: 'sena',
     type: 'education',
     period: '02/2021 – 08/2024',
     title: {
-      es: 'Tecnóloga en Gestión de Redes de Datos + Certificación Cisco CCNA',
-      en: 'Network Data Management Technologist + Cisco CCNA Certified',
+      es: 'Tecnóloga en Gestión de Redes de Datos',
+      en: 'Network Data Management Technologist',
     },
-    organization: 'SENA & Cisco',
+    organization: 'SENA',
     location: 'Barranquilla, Colombia',
     bullets: {
       es: [
-        'Sólida comprensión de redes TCP/IP, enrutamiento, switching, seguridad de red y administración de sistemas Windows y Linux.',
+        'Formación tecnológica en administración de redes de datos, soporte TI y operación de sistemas Windows y Linux.',
       ],
       en: [
-        'Strong foundation in TCP/IP networking, routing, switching, network security, and Windows/Linux administration.',
+        'Technological degree in data network administration, IT support, and Windows/Linux system operations.',
       ],
     },
-    tags: ['Cisco CCNA', 'Redes de Datos', 'Linux', 'Windows Server'],
+    tags: ['Redes de Datos', 'Linux', 'Windows', 'Soporte TI'],
+  },
+  {
+    id: 'cisco-ccna',
+    type: 'education',
+    period: 'Certificación',
+    title: {
+      es: 'Certificación Cisco CCNA',
+      en: 'Cisco CCNA Certification',
+    },
+    organization: 'Cisco',
+    location: 'Certificación Internacional',
+    bullets: {
+      es: [
+        'Certificación en fundamentos de redes, direccionamiento IP, enrutamiento, switching y seguridad básica de infraestructura.',
+      ],
+      en: [
+        'Industry certification covering networking fundamentals, IP addressing, routing, switching, and network security.',
+      ],
+    },
+    tags: ['Cisco CCNA', 'Routing & Switching', 'TCP/IP'],
   },
 ];
 
@@ -771,12 +790,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
       en: 'My technical core: resilient APIs, decoupled business logic, and reliable persistence.',
     },
     items: [
-      { name: 'PHP', highlight: true },
-      { name: 'Laravel', highlight: true },
-      { name: 'Arquitectura Hexagonal', highlight: true },
-      { name: 'Clean Architecture', highlight: true },
       { name: 'Java', highlight: true },
       { name: 'Spring Boot', highlight: true },
+      { name: 'Arquitectura Hexagonal', highlight: true },
+      { name: 'Clean Architecture', highlight: true },
+      { name: 'PHP', highlight: true },
+      { name: 'Laravel', highlight: true },
       { name: 'Node.js' },
       { name: 'Express.js' },
       { name: 'Python / Flask' },
