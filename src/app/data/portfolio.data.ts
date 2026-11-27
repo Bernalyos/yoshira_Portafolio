@@ -191,9 +191,8 @@ export const UI_COPY: Record<
       kicker: '01 / PERFIL PROFESIONAL',
       title: 'Formación técnica en desarrollo de software, datos y redes.',
       paragraphs: [
-        'Soy Desarrolladora de Software Junior con enfoque Backend y Full Stack. Soy Tecnóloga en Gestión de Redes de Datos graduada del SENA y cuento además con certificación Cisco CCNA.',
-        'He participado en el desarrollo de aplicaciones web usando Java, Spring Boot, Node.js, Express.js, Angular, JavaScript y SQL. Apliqué Arquitectura Hexagonal en proyectos como Vortex Incident para separar la lógica de negocio de la persistencia y los controladores, y sigo profundizando en diseño de software, buenas prácticas y aprendizaje de PHP y Laravel.',
-        'Como Aprendiz IT en Cummins Norte de Colombia trabajé con consultas SQL en Databricks, informes en Power BI y Excel, soporte a scripts JavaScript en Oracle NetSuite, administración de redes, soporte a usuarios y mapas de calor Wi-Fi en Fedora/Linux dentro de equipos Scrum.',
+        'Desarrolladora de Software Junior con enfoque Backend y Full Stack, Tecnóloga en Gestión de Redes de Datos (SENA) y certificada en Cisco CCNA. Construyo aplicaciones web y APIs REST ordenadas con Java, Spring Boot, Node.js, Express.js, Angular, JavaScript y SQL, aplicando Arquitectura Hexagonal en proyectos como Vortex Incident y ampliando mi práctica con PHP y Laravel.',
+        'Mi experiencia como Aprendiz IT en Cummins Norte de Colombia —trabajando con consultas SQL en Databricks, reportes en Power BI y Excel, ajustes en scripts de Oracle NetSuite, redes y Linux (Fedora) bajo Scrum— me da una base práctica para conectar desarrollo, datos e infraestructura.',
       ],
       traitsTitle: 'Cómo aporto en un equipo',
       traits: [
@@ -330,9 +329,8 @@ export const UI_COPY: Record<
       kicker: '01 / PROFESSIONAL PROFILE',
       title: 'Technical foundation in software development, data, and networking.',
       paragraphs: [
-        'I am a Junior Software Developer focused on Backend and Full Stack development. I hold a Technology degree in Network Data Management from SENA and a Cisco CCNA certification.',
-        'I have participated in web application development using Java, Spring Boot, Node.js, Express.js, Angular, JavaScript, and SQL. I applied Hexagonal Architecture in projects such as Vortex Incident to separate business logic from persistence and controllers, and I continue deepening my knowledge of software design, good practices, and PHP / Laravel.',
-        'As an IT Apprentice at Cummins Norte de Colombia, I worked with SQL queries in Databricks, Power BI and Excel reports, JavaScript script support in Oracle NetSuite, network administration, user support, and Wi-Fi heatmaps on Fedora/Linux inside Scrum teams.',
+        'Junior Software Developer focused on Backend and Full Stack, Network Data Management Technologist (SENA) and Cisco CCNA certified. I build well-structured web applications and REST APIs with Java, Spring Boot, Node.js, Express.js, Angular, JavaScript, and SQL, applying Hexagonal Architecture in projects such as Vortex Incident and expanding my practice with PHP and Laravel.',
+        'My experience as an IT Apprentice at Cummins Norte de Colombia —working with SQL queries in Databricks, Power BI and Excel reports, Oracle NetSuite script updates, networking, and Linux (Fedora) under Scrum— gives me a practical foundation to connect software development, data, and infrastructure.',
       ],
       traitsTitle: 'How I contribute to a team',
       traits: [
