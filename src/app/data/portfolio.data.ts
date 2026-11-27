@@ -1,0 +1,843 @@
+export type Lang = 'es' | 'en';
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  period: string;
+  role: Record<Lang, string>;
+  category: 'microservices' | 'fullstack' | 'architecture';
+  architectureBadge: string;
+  summary: Record<Lang, string>;
+  highlights: Record<Lang, string[]>;
+  stack: string[];
+  demoUrl?: string;
+  repoUrl: string;
+  repoLabel: Record<Lang, string>;
+  featured?: boolean;
+}
+
+export interface ArchitecturePattern {
+  id: 'hexagonal' | 'clean' | 'microservices';
+  label: Record<Lang, string>;
+  tagline: Record<Lang, string>;
+  description: Record<Lang, string>;
+  stackUsed: string[];
+  layers: {
+    name: Record<Lang, string>;
+    role: Record<Lang, string>;
+    examples: string[];
+    tone: 'core' | 'port' | 'adapter';
+  }[];
+  codeTitle: string;
+  codeSnippet: string;
+}
+
+export interface TimelineEntry {
+  id: string;
+  type: 'work' | 'education';
+  period: string;
+  title: Record<Lang, string>;
+  organization: string;
+  location: string;
+  bullets: Record<Lang, string[]>;
+  tags: string[];
+}
+
+export interface SkillGroup {
+  id: string;
+  label: Record<Lang, string>;
+  description: Record<Lang, string>;
+  items: { name: string; highlight?: boolean }[];
+}
+
+export const PROFILE = {
+  fullName: 'Yoshira Skarleth Barros Bernal',
+  shortName: 'Yoshira Barros',
+  initials: 'YB',
+  email: 'barrosyoshira@gmail.com',
+  phoneDisplay: '+57 314 609 1067',
+  phoneHref: 'tel:+573146091067',
+  whatsappHref: 'https://wa.me/573146091067',
+  location: 'Barranquilla, Colombia',
+  githubUrl: 'https://github.com/Bernalyos',
+  githubHandle: 'github.com/Bernalyos',
+  linkedinUrl: 'https://www.linkedin.com/in/yoshira-barros',
+  linkedinHandle: 'linkedin.com/in/yoshira-barros',
+};
+
+export const UI_COPY: Record<
+  Lang,
+  {
+    nav: {
+      about: string;
+      architecture: string;
+      projects: string;
+      experience: string;
+      skills: string;
+      contact: string;
+    };
+    hero: {
+      availability: string;
+      eyebrow: string;
+      headlineLead: string;
+      headlineItalic: string;
+      headlineEnd: string;
+      subheadline: string;
+      ctaProjects: string;
+      ctaContact: string;
+      ctaGithub: string;
+      pillars: { label: string; value: string; detail: string }[];
+    };
+    about: {
+      kicker: string;
+      title: string;
+      paragraphs: string[];
+      traitsTitle: string;
+      traits: { title: string; detail: string }[];
+      credentials: { label: string; value: string }[];
+    };
+    architecture: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      layersHeading: string;
+      snippetHeading: string;
+    };
+    projects: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      filters: { id: 'all' | 'architecture' | 'microservices' | 'fullstack'; label: string }[];
+      liveDemo: string;
+    };
+    experience: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      workLabel: string;
+      eduLabel: string;
+    };
+    skills: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      languagesTitle: string;
+      languages: { name: string; level: string }[];
+      softTitle: string;
+      softSkills: string[];
+    };
+    contact: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      copyEmail: string;
+      copiedEmail: string;
+      directChannels: string;
+      formTitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      companyLabel: string;
+      companyPlaceholder: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      sendButton: string;
+      formHint: string;
+    };
+    footer: {
+      builtWith: string;
+      rights: string;
+    };
+  }
+> = {
+  es: {
+    nav: {
+      about: 'Perfil',
+      architecture: 'Arquitectura',
+      projects: 'Proyectos',
+      experience: 'Trayectoria',
+      skills: 'Stack',
+      contact: 'Contacto',
+    },
+    hero: {
+      availability: 'Disponible · Backend & Full Stack',
+      eyebrow: 'YOSHIRA BARROS · INGENIERÍA CON CARÁCTER',
+      headlineLead: 'Código con ',
+      headlineItalic: 'carácter',
+      headlineEnd: '. Arquitectura que escala.',
+      subheadline:
+        'Desarrolladora de Software con enfoque Backend y Tecnóloga en Gestión de Redes (Cisco CCNA). Diseño soluciones limpias y desacopladas con Java Spring Boot, PHP Laravel, Angular, Arquitectura Hexagonal y Docker.',
+      ctaProjects: 'Explorar proyectos',
+      ctaContact: 'Hablemos de tu equipo',
+      ctaGithub: 'Ver GitHub',
+      pillars: [
+        {
+          label: 'Especialidad Backend',
+          value: 'Spring Boot · Laravel · Node.js',
+          detail: 'APIs REST, microservicios y lógica de dominio robusta.',
+        },
+        {
+          label: 'Diseño de Software',
+          value: 'Hexagonal · Clean Architecture',
+          detail: 'Dominio desacoplado, código testeable y mantenible.',
+        },
+        {
+          label: 'Infraestructura & Datos',
+          value: 'Docker · Cisco CCNA · SQL',
+          detail: 'Contenedores, PostgreSQL, MySQL, Linux y Databricks.',
+        },
+      ],
+    },
+    about: {
+      kicker: '01 / PERFIL PROFESIONAL',
+      title: 'Precisión técnica, criterio arquitectónico y pasión por construir.',
+      paragraphs: [
+        'Soy Yoshira Skarleth Barros Bernal, Desarrolladora de Software Junior con fuerte enfoque en Backend y base sólida en infraestructura como Tecnóloga en Gestión de Redes de Datos certificada en Cisco CCNA.',
+        'Disfruto diseñar sistemas que no solo funcionan hoy, sino que son fáciles de evolucionar mañana: aplico Arquitectura Hexagonal y Clean Architecture en ecosistemas como PHP/Laravel y Java/Spring Boot, cuidando el control de versiones con Git y GitHub y los despliegues reproducibles con Docker.',
+        'Mi experiencia como Aprendiz IT en Cummins Norte de Colombia me dio visión real de negocio: consultas SQL en Databricks, analítica en Power BI, scripts en Oracle NetSuite, soporte en Linux y trabajo ágil bajo Scrum.',
+      ],
+      traitsTitle: 'Lo que aporto a tu equipo de ingeniería',
+      traits: [
+        {
+          title: 'Visión End-to-End',
+          detail: 'Desde el modelo de datos y la red (CCNA/Linux) hasta el endpoint y la interfaz en Angular.',
+        },
+        {
+          title: 'Código Desacoplado',
+          detail: 'Dominio separado de frameworks con Puertos, Adaptadores y principios SOLID.',
+        },
+        {
+          title: 'Determinación y Ejecución',
+          detail: 'Comunicación asertiva, aprendizaje autónomo acelerado y foco en entregas reales.',
+        },
+      ],
+      credentials: [
+        { label: 'Ubicación', value: 'Barranquilla, CO (Remoto / Presencial)' },
+        { label: 'Certificación', value: 'Cisco CCNA · Gestión de Redes' },
+        { label: 'Metodología', value: 'Scrum · Git Flow · Colaborativo' },
+      ],
+    },
+    architecture: {
+      kicker: '02 / ARQUITECTURA & CRITERIO TÉCNICO',
+      title: 'Cómo diseño software preparado para producción.',
+      subtitle:
+        'Más allá de escribir endpoints: estructuro el negocio para aislarlo de los detalles de infraestructura, reducir deuda técnica y facilitar pruebas.',
+      layersHeading: 'Capas y flujo de dependencias',
+      snippetHeading: 'Estructura de módulos aplicada',
+    },
+    projects: {
+      kicker: '03 / PROYECTOS DESTACADOS',
+      title: 'Sistemas reales, impacto tangible.',
+      subtitle:
+        'Una selección de proyectos desarrollados en equipos ágiles y arquitectura empresarial, con demos en producción y código versionado.',
+      filters: [
+        { id: 'all', label: 'Todos' },
+        { id: 'microservices', label: 'Microservicios' },
+        { id: 'fullstack', label: 'Full Stack' },
+        { id: 'architecture', label: 'Hexagonal / Laravel' },
+      ],
+      liveDemo: 'Ver Demo en Vivo',
+    },
+    experience: {
+      kicker: '04 / EXPERIENCIA & FORMACIÓN',
+      title: 'Base corporativa en datos, redes y desarrollo.',
+      subtitle:
+        'Combinación de experiencia real en entorno empresarial con formación intensiva en desarrollo Full Stack e infraestructura.',
+      workLabel: 'Experiencia Profesional',
+      eduLabel: 'Formación & Certificaciones',
+    },
+    skills: {
+      kicker: '05 / ARSENAL TECNOLÓGICO',
+      title: 'Herramientas que domino para resolver problemas reales.',
+      subtitle:
+        'Stack orientado al rendimiento en backend, persistencia confiable, interfaces modernas en Angular y despliegue con contenedores.',
+      languagesTitle: 'Idiomas',
+      languages: [
+        { name: 'Español', level: 'Nativo' },
+        { name: 'Inglés', level: 'A2 · Lectura técnica' },
+      ],
+      softTitle: 'Fortalezas Profesionales',
+      softSkills: [
+        'Comunicación asertiva',
+        'Resolución de problemas',
+        'Trabajo en equipo (Scrum)',
+        'Aprendizaje autónomo',
+        'Adaptabilidad técnica',
+      ],
+    },
+    contact: {
+      kicker: '06 / CONTACTO DIRECTO',
+      title: '¿Buscas una desarrolladora con carácter y base sólida?',
+      subtitle:
+        'Estoy lista para sumarme a equipos que valoren el código limpio, la arquitectura bien pensada y las ganas reales de aportar desde el día uno.',
+      copyEmail: 'Copiar correo',
+      copiedEmail: '¡Correo copiado!',
+      directChannels: 'Canales directos',
+      formTitle: 'Envíame un mensaje rápido',
+      nameLabel: 'Tu nombre',
+      namePlaceholder: 'Ej. Laura Martínez — Tech Lead',
+      companyLabel: 'Empresa / Equipo',
+      companyPlaceholder: 'Ej. Fintech Colombia',
+      messageLabel: '¿En qué proyecto o rol te gustaría que conversemos?',
+      messagePlaceholder: 'Cuéntame sobre el reto técnico o la vacante Backend / Full Stack...',
+      sendButton: 'Abrir en mi cliente de correo',
+      formHint: 'Sin intermediarios: abre tu correo con el mensaje listo para enviar.',
+    },
+    footer: {
+      builtWith: 'Diseñado y construido en Angular · Despliegue estático listo para Vercel, Netlify y GitHub Pages.',
+      rights: 'Yoshira Skarleth Barros Bernal · Barranquilla, Colombia',
+    },
+  },
+  en: {
+    nav: {
+      about: 'Profile',
+      architecture: 'Architecture',
+      projects: 'Projects',
+      experience: 'Experience',
+      skills: 'Stack',
+      contact: 'Contact',
+    },
+    hero: {
+      availability: 'Available · Backend & Full Stack',
+      eyebrow: 'YOSHIRA BARROS · ENGINEERING WITH CHARACTER',
+      headlineLead: 'Code with ',
+      headlineItalic: 'character',
+      headlineEnd: '. Architecture that scales.',
+      subheadline:
+        'Backend-focused Software Developer & Network Management Technologist (Cisco CCNA). I build clean, decoupled systems with Java Spring Boot, PHP Laravel, Angular, Hexagonal Architecture, and Docker.',
+      ctaProjects: 'Explore projects',
+      ctaContact: "Let's talk",
+      ctaGithub: 'View GitHub',
+      pillars: [
+        {
+          label: 'Backend Specialty',
+          value: 'Spring Boot · Laravel · Node.js',
+          detail: 'REST APIs, microservices, and resilient domain logic.',
+        },
+        {
+          label: 'Software Design',
+          value: 'Hexagonal · Clean Architecture',
+          detail: 'Decoupled domain, testable and maintainable codebases.',
+        },
+        {
+          label: 'Infra & Data',
+          value: 'Docker · Cisco CCNA · SQL',
+          detail: 'Containers, PostgreSQL, MySQL, Linux, and Databricks.',
+        },
+      ],
+    },
+    about: {
+      kicker: '01 / PROFESSIONAL PROFILE',
+      title: 'Technical precision, architectural judgment, and drive to build.',
+      paragraphs: [
+        'I am Yoshira Skarleth Barros Bernal, a Junior Software Developer focused on Backend engineering, backed by a strong infrastructure foundation as a Network Data Management Technologist certified in Cisco CCNA.',
+        'I design systems meant to last and evolve cleanly: applying Hexagonal Architecture and Clean Architecture across PHP/Laravel and Java/Spring Boot, paired with disciplined Git/GitHub workflows and reproducible Docker deployments.',
+        'My IT Apprenticeship at Cummins Norte de Colombia gave me hands-on enterprise exposure: Databricks SQL queries, Power BI reporting, Oracle NetSuite JavaScript scripts, Linux network heatmaps, and Scrum teamwork.',
+      ],
+      traitsTitle: 'What I bring to your engineering team',
+      traits: [
+        {
+          title: 'End-to-End Perspective',
+          detail: 'From data modeling and networking (CCNA/Linux) to REST APIs and Angular interfaces.',
+        },
+        {
+          title: 'Decoupled Codebases',
+          detail: 'Business domain isolated from frameworks via Ports, Adapters, and SOLID principles.',
+        },
+        {
+          title: 'Ownership & Execution',
+          detail: 'Assertive communication, fast autonomous learning, and focus on production delivery.',
+        },
+      ],
+      credentials: [
+        { label: 'Location', value: 'Barranquilla, CO (Remote / On-site)' },
+        { label: 'Certification', value: 'Cisco CCNA · Network Management' },
+        { label: 'Methodology', value: 'Scrum · Git Flow · Collaborative' },
+      ],
+    },
+    architecture: {
+      kicker: '02 / ARCHITECTURE & ENGINEERING CRAFT',
+      title: 'How I structure production-ready software.',
+      subtitle:
+        'Beyond writing endpoints: I isolate business rules from infrastructure details to cut technical debt and keep every module testable.',
+      layersHeading: 'Layers & dependency flow',
+      snippetHeading: 'Applied module layout',
+    },
+    projects: {
+      kicker: '03 / FEATURED PROJECTS',
+      title: 'Real systems, tangible impact.',
+      subtitle:
+        'Selected projects built in agile teams and enterprise-style architectures, with live deployments and version-controlled code.',
+      filters: [
+        { id: 'all', label: 'All' },
+        { id: 'microservices', label: 'Microservices' },
+        { id: 'fullstack', label: 'Full Stack' },
+        { id: 'architecture', label: 'Hexagonal / Laravel' },
+      ],
+      liveDemo: 'Live Demo',
+    },
+    experience: {
+      kicker: '04 / EXPERIENCE & EDUCATION',
+      title: 'Enterprise foundation in data, networks, and software.',
+      subtitle:
+        'Combining real corporate IT experience with intensive Full Stack software engineering and network administration training.',
+      workLabel: 'Professional Experience',
+      eduLabel: 'Education & Certifications',
+    },
+    skills: {
+      kicker: '05 / TECH STACK',
+      title: 'Tools I use to solve real engineering problems.',
+      subtitle:
+        'Focused on backend reliability, relational & NoSQL persistence, modern Angular UIs, and containerized delivery.',
+      languagesTitle: 'Languages',
+      languages: [
+        { name: 'Spanish', level: 'Native' },
+        { name: 'English', level: 'A2 · Technical reading' },
+      ],
+      softTitle: 'Core Strengths',
+      softSkills: [
+        'Assertive communication',
+        'Problem solving',
+        'Scrum teamwork',
+        'Autonomous learning',
+        'Technical adaptability',
+      ],
+    },
+    contact: {
+      kicker: '06 / DIRECT CONTACT',
+      title: 'Looking for a backend developer with drive and solid fundamentals?',
+      subtitle:
+        'Ready to join engineering teams that value clean code, thoughtful architecture, and ownership from day one.',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Email copied!',
+      directChannels: 'Direct channels',
+      formTitle: 'Send a quick message',
+      nameLabel: 'Your name',
+      namePlaceholder: 'e.g. Laura Martinez — Tech Lead',
+      companyLabel: 'Company / Team',
+      companyPlaceholder: 'e.g. Fintech Colombia',
+      messageLabel: 'Which role or project would you like to discuss?',
+      messagePlaceholder: 'Tell me about your technical team or Backend / Full Stack opening...',
+      sendButton: 'Open in email client',
+      formHint: 'Zero friction: opens your email app with everything pre-filled.',
+    },
+    footer: {
+      builtWith: 'Designed & built in Angular · Static build ready for Vercel, Netlify & GitHub Pages.',
+      rights: 'Yoshira Skarleth Barros Bernal · Barranquilla, Colombia',
+    },
+  },
+};
+
+export const ARCHITECTURE_PATTERNS: ArchitecturePattern[] = [
+  {
+    id: 'hexagonal',
+    label: {
+      es: 'Arquitectura Hexagonal',
+      en: 'Hexagonal Architecture',
+    },
+    tagline: {
+      es: 'Puertos y Adaptadores · PHP / Laravel & Java Spring Boot',
+      en: 'Ports & Adapters · PHP / Laravel & Java Spring Boot',
+    },
+    description: {
+      es: 'El núcleo del negocio no conoce si la base de datos es MySQL o PostgreSQL ni si la petición entra por REST o consola. Todo se comunica mediante contratos (Puertos) implementados por Adaptadores intercambiables.',
+      en: 'The business core has zero knowledge of whether persistence uses MySQL or PostgreSQL, or whether input comes from REST or CLI. Communication happens strictly through Port interfaces and swappable Adapters.',
+    },
+    stackUsed: ['PHP 8+', 'Laravel', 'Java Spring Boot', 'Repository Pattern', 'Git / GitHub'],
+    layers: [
+      {
+        name: { es: '1. Dominio Puro (Core)', en: '1. Pure Domain (Core)' },
+        role: {
+          es: 'Entidades, Value Objects y reglas de negocio sin dependencias externas.',
+          en: 'Entities, Value Objects, and business rules with zero external dependencies.',
+        },
+        examples: ['Order.php', 'MoneyVO.php', 'OrderRepositoryPort.php'],
+        tone: 'core',
+      },
+      {
+        name: { es: '2. Aplicación (Casos de Uso)', en: '2. Application (Use Cases)' },
+        role: {
+          es: 'Orquesta flujos usando interfaces (Ports In/Out) mediante inyección de dependencias.',
+          en: 'Orchestrates workflows through Port interfaces via dependency injection.',
+        },
+        examples: ['CreateOrderUseCase.php', 'CreateOrderCommand.php'],
+        tone: 'port',
+      },
+      {
+        name: { es: '3. Infraestructura (Adaptadores)', en: '3. Infrastructure (Adapters)' },
+        role: {
+          es: 'Controladores Laravel, Eloquent Models, migraciones y clientes HTTP externos.',
+          en: 'Laravel Controllers, Eloquent Models, migrations, and external HTTP clients.',
+        },
+        examples: ['Http/OrderController.php', 'EloquentOrderRepository.php'],
+        tone: 'adapter',
+      },
+    ],
+    codeTitle: 'src/BoundedContext/Order/ (Laravel + Hexagonal)',
+    codeSnippet: `├── Domain/
+│   ├── Entities/Order.php
+│   ├── ValueObjects/OrderStatus.php
+│   └── Ports/OrderRepositoryInterface.php
+├── Application/
+│   └── UseCases/CreateOrderUseCase.php
+└── Infrastructure/
+    ├── Http/Controllers/CreateOrderController.php
+    ├── Persistence/EloquentOrderRepository.php
+    └── Providers/OrderServiceProvider.php`,
+  },
+  {
+    id: 'clean',
+    label: {
+      es: 'Arquitectura Limpia',
+      en: 'Clean Architecture',
+    },
+    tagline: {
+      es: 'Regla de Dependencia · SOLID & Desacoplamiento',
+      en: 'Dependency Rule · SOLID & Decoupling',
+    },
+    description: {
+      es: 'Las dependencias apuntan siempre hacia adentro: los frameworks, ORM y vistas dependen de las políticas de alto nivel, nunca al revés. Ideal para mantener proyectos escalables a largo plazo.',
+      en: 'Dependencies always point inward: frameworks, ORMs, and UI layers depend on high-level business policies, never the reverse. Built for long-term maintainability.',
+    },
+    stackUsed: ['SOLID', 'DTOs & Mappers', 'Laravel', 'Spring Boot', 'Unit Testing'],
+    layers: [
+      {
+        name: { es: 'Entidades & Reglas Empresariales', en: 'Entities & Enterprise Rules' },
+        role: {
+          es: 'Modelos y validaciones invariantes independientes del framework.',
+          en: 'Framework-agnostic models and invariant validations.',
+        },
+        examples: ['IncidentEntity', 'UserPolicy'],
+        tone: 'core',
+      },
+      {
+        name: { es: 'Casos de Uso & Interfaces', en: 'Use Cases & Gateways' },
+        role: {
+          es: 'Contratos claros de entrada/salida con DTOs para evitar filtrar entidades.',
+          en: 'Explicit input/output DTOs preventing domain entity leakage.',
+        },
+        examples: ['RegisterEventDTO', 'EventGateway'],
+        tone: 'port',
+      },
+      {
+        name: { es: 'Frameworks, DB & Web (Angular / API)', en: 'Frameworks, DB & Web' },
+        role: {
+          es: 'Detalles reemplazables: rutas REST, vistas Angular y motores SQL.',
+          en: 'Replaceable details: REST routes, Angular views, and SQL engines.',
+        },
+        examples: ['REST Controllers', 'PostgreSQL / MySQL', 'Angular UI'],
+        tone: 'adapter',
+      },
+    ],
+    codeTitle: 'Dependency Rule · Inward Flow',
+    codeSnippet: `[ Angular / HTTP Request ]
+          │
+          ▼  (DTO)
+[ Interface Adapter / Controller ]
+          │
+          ▼  (Input Port)
+[ Application Use Case ] ──▶ [ Output Port ] ◀── [ SQL / Eloquent / JPA ]
+          │
+          ▼
+[ Domain Entities & Invariants ]`,
+  },
+  {
+    id: 'microservices',
+    label: {
+      es: 'Microservicios & Docker',
+      en: 'Microservices & Docker',
+    },
+    tagline: {
+      es: 'Arquitectura Políglota · Vortex Incident',
+      en: 'Polyglot Architecture · Vortex Incident',
+    },
+    description: {
+      es: 'Diseño distribuido donde cada lenguaje resuelve lo que mejor hace: consistencia fuerte en Java Spring Boot, procesamiento/ML en Python Flask y automatización en ASP.NET Core, todo orquestado con Docker Compose.',
+      en: 'Distributed architecture assigning each runtime to its strength: strong consistency in Java Spring Boot, ML processing in Python Flask, and task scheduling in ASP.NET Core, orchestrated via Docker Compose.',
+    },
+    stackUsed: ['Java Spring Boot', 'Python Flask', 'ASP.NET Core', 'PostgreSQL', 'Docker Compose'],
+    layers: [
+      {
+        name: { es: 'Cliente Web & Gateway', en: 'Web Client & Gateway' },
+        role: {
+          es: 'Frontend desacoplado consumiendo servicios distribuidos vía REST.',
+          en: 'Decoupled frontend consuming distributed REST services.',
+        },
+        examples: ['React Production Build', 'Vercel Edge'],
+        tone: 'adapter',
+      },
+      {
+        name: { es: 'Servicios Políglotas de Dominio', en: 'Polyglot Domain Services' },
+        role: {
+          es: 'Servicios especializados por responsabilidad y rendimiento.',
+          en: 'Specialized services aligned to domain throughput and workload.',
+        },
+        examples: ['Java Spring Boot Core', 'Python Flask ML', 'ASP.NET Core'],
+        tone: 'port',
+      },
+      {
+        name: { es: 'Orquestación & Persistencia', en: 'Orchestration & Persistence' },
+        role: {
+          es: 'Redes aisladas, variables de entorno y PostgreSQL contenerizado.',
+          en: 'Isolated container networks, env config, and PostgreSQL storage.',
+        },
+        examples: ['docker-compose.yml', 'PostgreSQL'],
+        tone: 'core',
+      },
+    ],
+    codeTitle: 'docker-compose.yml (Esquema de servicios)',
+    codeSnippet: `services:
+  core-api:       # Java Spring Boot (Consistencia central)
+  ml-inference:   # Python Flask (Procesamiento rápido)
+  scheduler-svc:  # ASP.NET Core (Tareas de alto rendimiento)
+  postgres-db:    # PostgreSQL (Persistencia relacional)
+networks:
+  vortex-mesh:    # Red interna aislada entre contenedores`,
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'vortex-incident',
+    title: 'Vortex Incident',
+    period: '12/2025',
+    category: 'microservices',
+    architectureBadge: 'Microservicios Políglotas · Docker',
+    featured: true,
+    role: {
+      es: 'Backend Developer · Riwi',
+      en: 'Backend Developer · Riwi',
+    },
+    summary: {
+      es: 'Sistema distribuido de nivel empresarial para la gestión de incidentes de alto rendimiento, combinando Java Spring Boot para consistencia de datos, Python Flask para inferencia ML y ASP.NET Core para programación de tareas.',
+      en: 'Enterprise-grade distributed incident management system combining Java Spring Boot for core data consistency, Python Flask for fast ML inference, and ASP.NET Core for high-throughput task scheduling.',
+    },
+    highlights: {
+      es: [
+        'Implementación y configuración de contenedores con Docker y Docker Compose para despliegue reproducible.',
+        'Integración de microservicios en Java Spring Boot, Python Flask y ASP.NET Core.',
+        'Gestión de persistencia distribuida con PostgreSQL y apoyo al despliegue del frontend en React.',
+      ],
+      en: [
+        'Configured Docker & Docker Compose containers for reproducible multi-service deployment.',
+        'Integrated polyglot microservices built with Java Spring Boot, Python Flask, and ASP.NET Core.',
+        'Managed PostgreSQL data layer and supported production React frontend deployment.',
+      ],
+    },
+    stack: ['Java', 'Spring Boot', 'Python Flask', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'React', 'GitHub'],
+    demoUrl: 'https://vortex-frontend-react.vercel.app/',
+    repoUrl: 'https://github.com/Bernalyos',
+    repoLabel: { es: 'Código en GitHub', en: 'GitHub Profile' },
+  },
+  {
+    id: 'artemisa',
+    title: 'Artemisa',
+    period: '08/2025 – 09/2025',
+    category: 'fullstack',
+    architectureBadge: 'REST API · Full Stack',
+    featured: true,
+    role: {
+      es: 'Frontend & Backend Developer · Riwi',
+      en: 'Frontend & Backend Developer · Riwi',
+    },
+    summary: {
+      es: 'Plataforma web de impacto social desarrollada para brindar un espacio seguro a las mujeres, facilitando acceso a organizaciones de apoyo, gestión de eventos y comunidad.',
+      en: 'Social-impact web platform built to provide a safe digital space for women, connecting them with support organizations, event management, and community features.',
+    },
+    highlights: {
+      es: [
+        'Desarrollo backend de creación y administración de eventos con Node.js, Express.js y MySQL.',
+        'Implementación de carga y gestión de archivos multimedia y endpoints RESTful.',
+        'Diseño de base de datos relacional e integración frontend con JavaScript y Tailwind CSS.',
+      ],
+      en: [
+        'Built backend event creation and management endpoints using Node.js, Express.js, and MySQL.',
+        'Implemented multimedia file upload/management and REST API communication.',
+        'Collaborated on relational database modeling and Tailwind CSS frontend components.',
+      ],
+    },
+    stack: ['Node.js', 'Express.js', 'MySQL', 'REST API', 'JavaScript', 'Tailwind CSS', 'Vite', 'GitHub'],
+    demoUrl: 'https://artemisa-one.vercel.app/',
+    repoUrl: 'https://github.com/Bernalyos',
+    repoLabel: { es: 'Código en GitHub', en: 'GitHub Profile' },
+  },
+  {
+    id: 'laravel-hexagonal',
+    title: 'Backend Core · Laravel & Arquitectura Hexagonal',
+    period: '2025 – 2026',
+    category: 'architecture',
+    architectureBadge: 'Hexagonal · Clean Architecture',
+    featured: true,
+    role: {
+      es: 'Backend Architecture Practice & Implementations',
+      en: 'Backend Architecture Practice & Implementations',
+    },
+    summary: {
+      es: 'Implementación de arquitecturas limpias y hexagonales con PHP y Laravel: separación estricta de Dominio, Casos de Uso e Infraestructura mediante Puertos y Adaptadores, control de versiones profesional en Git y GitHub.',
+      en: 'Implementation of Clean and Hexagonal architectures in PHP and Laravel: strict separation of Domain, Use Cases, and Infrastructure via Ports & Adapters, backed by structured Git/GitHub workflows.',
+    },
+    highlights: {
+      es: [
+        'Aislamiento de lógica de negocio respecto a Eloquent ORM, controladores HTTP y librerías externas.',
+        'Inyección de dependencias vía Service Providers de Laravel para intercambiar repositorios sin tocar el dominio.',
+        'Flujo de ramas, Pull Requests y documentación clara en Git y GitHub.',
+      ],
+      en: [
+        'Decoupled business rules from Eloquent ORM, HTTP controllers, and third-party packages.',
+        'Bound Port interfaces in Laravel Service Providers to swap adapters without touching domain code.',
+        'Structured branching, Pull Requests, and clean technical documentation on Git & GitHub.',
+      ],
+    },
+    stack: ['PHP', 'Laravel', 'Arquitectura Hexagonal', 'Clean Architecture', 'SOLID', 'SQL', 'Git', 'GitHub'],
+    repoUrl: 'https://github.com/Bernalyos',
+    repoLabel: { es: 'Ver repositorios en GitHub', en: 'Explore GitHub Repos' },
+  },
+];
+
+export const TIMELINE: TimelineEntry[] = [
+  {
+    id: 'cummins',
+    type: 'work',
+    period: '03/2024 – 08/2024',
+    title: {
+      es: 'Aprendiz IT',
+      en: 'IT Apprentice',
+    },
+    organization: 'Cummins Norte de Colombia',
+    location: 'Barranquilla, Colombia',
+    bullets: {
+      es: [
+        'Ejecución de consultas SQL en Databricks e integración en tableros dinámicos de Power BI y Excel para análisis de negocio.',
+        'Soporte y modificación de scripts JavaScript dentro de Oracle NetSuite.',
+        'Administración de redes, soporte técnico a usuarios y elaboración de mapas de calor Wi-Fi usando Fedora y herramientas Linux.',
+        'Trabajo colaborativo bajo metodología ágil Scrum.',
+      ],
+      en: [
+        'Executed SQL queries in Databricks and integrated results into dynamic Power BI and Excel dashboards.',
+        'Supported and modified JavaScript scripts inside Oracle NetSuite.',
+        'Assisted in network administration, user support, and Wi-Fi heatmapping using Fedora and Linux tools.',
+        'Collaborated in agile teams following Scrum methodology.',
+      ],
+    },
+    tags: ['SQL', 'Databricks', 'Power BI', 'Oracle NetSuite', 'JavaScript', 'Linux / Fedora', 'Scrum'],
+  },
+  {
+    id: 'riwi',
+    type: 'education',
+    period: '03/2025 – 05/2026',
+    title: {
+      es: 'Desarrolladora de Software Full Stack',
+      en: 'Full Stack Software Developer',
+    },
+    organization: 'Riwi',
+    location: 'Barranquilla, Colombia',
+    bullets: {
+      es: [
+        'Formación intensiva basada en proyectos reales: APIs REST, microservicios, bases de datos relacionales/NoSQL, Docker y Angular.',
+      ],
+      en: [
+        'Intensive project-based training in REST APIs, microservices, relational/NoSQL databases, Docker, and Angular.',
+      ],
+    },
+    tags: ['Java Spring Boot', 'Angular', 'Node.js', 'Docker', 'PostgreSQL'],
+  },
+  {
+    id: 'ccna-sena',
+    type: 'education',
+    period: '02/2021 – 08/2024',
+    title: {
+      es: 'Tecnóloga en Gestión de Redes de Datos + Certificación Cisco CCNA',
+      en: 'Network Data Management Technologist + Cisco CCNA Certified',
+    },
+    organization: 'SENA & Cisco',
+    location: 'Barranquilla, Colombia',
+    bullets: {
+      es: [
+        'Sólida comprensión de redes TCP/IP, enrutamiento, switching, seguridad de red y administración de sistemas Windows y Linux.',
+      ],
+      en: [
+        'Strong foundation in TCP/IP networking, routing, switching, network security, and Windows/Linux administration.',
+      ],
+    },
+    tags: ['Cisco CCNA', 'Redes de Datos', 'Linux', 'Windows Server'],
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'backend',
+    label: { es: 'Backend & Arquitectura', en: 'Backend & Architecture' },
+    description: {
+      es: 'Mi núcleo técnico: diseño de APIs resilientes, reglas de negocio desacopladas y persistencia eficiente.',
+      en: 'My technical core: resilient APIs, decoupled business logic, and reliable persistence.',
+    },
+    items: [
+      { name: 'PHP', highlight: true },
+      { name: 'Laravel', highlight: true },
+      { name: 'Arquitectura Hexagonal', highlight: true },
+      { name: 'Clean Architecture', highlight: true },
+      { name: 'Java', highlight: true },
+      { name: 'Spring Boot', highlight: true },
+      { name: 'Node.js' },
+      { name: 'Express.js' },
+      { name: 'Python / Flask' },
+      { name: 'ASP.NET Core' },
+      { name: 'REST APIs' },
+      { name: 'Microservicios' },
+    ],
+  },
+  {
+    id: 'databases',
+    label: { es: 'Bases de Datos & Analítica', en: 'Databases & Analytics' },
+    description: {
+      es: 'Modelado relacional, consultas complejas y soporte a decisiones con datos reales.',
+      en: 'Relational modeling, analytical SQL queries, and business data pipelines.',
+    },
+    items: [
+      { name: 'PostgreSQL', highlight: true },
+      { name: 'MySQL', highlight: true },
+      { name: 'SQL', highlight: true },
+      { name: 'MongoDB' },
+      { name: 'Databricks', highlight: true },
+      { name: 'Power BI' },
+      { name: 'MySQL Workbench' },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: { es: 'Frontend', en: 'Frontend' },
+    description: {
+      es: 'Interfaces claras, responsivas y conectadas limpiamente con servicios backend.',
+      en: 'Clean, responsive interfaces wired seamlessly to backend services.',
+    },
+    items: [
+      { name: 'Angular', highlight: true },
+      { name: 'TypeScript', highlight: true },
+      { name: 'JavaScript' },
+      { name: 'HTML5' },
+      { name: 'CSS3 / SCSS' },
+      { name: 'Tailwind CSS' },
+      { name: 'React' },
+      { name: 'Vite' },
+    ],
+  },
+  {
+    id: 'devops',
+    label: { es: 'Infraestructura, Redes & Flujo', en: 'Infra, Networking & Workflow' },
+    description: {
+      es: 'Entornos contenerizados, control de versiones profesional y base certificada en redes.',
+      en: 'Containerized workflows, disciplined version control, and certified network engineering.',
+    },
+    items: [
+      { name: 'Git', highlight: true },
+      { name: 'GitHub', highlight: true },
+      { name: 'Docker', highlight: true },
+      { name: 'Docker Compose', highlight: true },
+      { name: 'Cisco CCNA', highlight: true },
+      { name: 'Linux (Fedora)' },
+      { name: 'Windows' },
+      { name: 'Oracle NetSuite' },
+      { name: 'Postman' },
+      { name: 'Scrum' },
+    ],
+  },
+];
