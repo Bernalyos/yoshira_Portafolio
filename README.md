@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Portafolio Profesional — Yoshira Skarleth Barros Bernal
 
 Portafolio web desarrollado en **Angular 19** con enfoque editorial, carácter técnico y despliegue estático en minutos.
@@ -40,3 +41,7 @@ Allí puedes agregar nuevos repositorios de Laravel / Arquitectura Hexagonal, ac
 ### Opción 3: GitHub Pages (Automático al hacer push a `main`)
 1. En tu repositorio de GitHub ve a **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Cada `git push` a la rama `main` ejecutará `.github/workflows/deploy.yml` y publicará tu portafolio gratis.
+=======
+# yoshira_Portafolio
+Portafolio profesional de Yoshira Barros: proyectos de desarrollo Backend, Full Stack, APIs REST y Docker.
+>>>>>>> 3abbf04d52a0d59ea661322bfcdd368778785c6b
