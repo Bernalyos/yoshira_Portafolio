@@ -635,7 +635,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     stack: ['Java', 'Spring Boot', 'Python', 'Flask', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'Docker Compose', 'React', 'GitHub'],
     demoUrl: 'https://vortex-frontend-react.vercel.app/',
-    repoUrl: 'https://github.com/Bernalyos',
+    repoUrl: 'https://github.com/Vortex-Incidents/vortex-frontend-react',
     repoLabel: { es: 'Repositorio en GitHub', en: 'GitHub Repository' },
   },
   {
@@ -669,7 +669,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     stack: ['Node.js', 'Express.js', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'SweetAlert2', 'MySQL Workbench', 'GitHub'],
     demoUrl: 'https://artemisa-one.vercel.app/',
-    repoUrl: 'https://github.com/Bernalyos',
+    repoUrl: 'https://github.com/Artemisa-nexus/Artemisa',
     repoLabel: { es: 'Repositorio en GitHub', en: 'GitHub Repository' },
   },
   {
