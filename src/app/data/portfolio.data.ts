@@ -160,7 +160,7 @@ export const UI_COPY: Record<
     hero: {
       availability: 'Disponible · Modalidad presencial o remota',
       eyebrow: 'DESARROLLADORA DE SOFTWARE JUNIOR · BACKEND & FULL STACK',
-      headlineLead: 'Yoshira Barros — ',
+      headlineLead: '',
       headlineItalic: 'Desarrollo Backend y Full Stack',
       headlineEnd: ' con base en redes.',
       subheadline:
@@ -299,7 +299,7 @@ export const UI_COPY: Record<
     hero: {
       availability: 'Available · On-site or Remote',
       eyebrow: 'JUNIOR SOFTWARE DEVELOPER · BACKEND & FULL STACK',
-      headlineLead: 'Yoshira Barros — ',
+      headlineLead: '',
       headlineItalic: 'Backend & Full Stack Development',
       headlineEnd: ' backed by networking.',
       subheadline:
